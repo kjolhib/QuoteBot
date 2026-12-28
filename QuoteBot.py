@@ -8,7 +8,7 @@ from interaction_type import QuoteBotInteraction
 
 # Helper Imports
 from classes.quote_bot import QuoteBot
-from commands import utils, dnd, quotes, music
+from commands import utils, dnd, quotes, music, writing
 from helpers.utility_helpers import with_timeout, safe_send, get_env
 from exceptions.error_handler import configure_logging, report_error
 from exceptions.quote_bot_errors import SoftError, HardError
@@ -365,6 +365,12 @@ async def dice(interaction: QuoteBotInteraction, faces: int, addon: Optional[int
     The roll on the dice.
   """
   await utils.run_d(interaction, faces, addon)
+
+@client.tree.command(name="theme", description="Get a writing theme with a photo. Leave blank for a random one")
+@app_commands.describe(theme="Your own theme. E.g. 'Lighthouse'. Leave blank for a random theme.")
+@with_timeout(timeout=7)
+async def theme(interaction: QuoteBotInteraction, theme: Optional[str] = None):
+  await writing.run_theme(interaction, theme)
 
 # TODO: convert this to embedded links
 @client.tree.command(name="timezone", description="Convert a time in a given timezone to another")
