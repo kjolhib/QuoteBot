@@ -210,7 +210,7 @@ async def run_nvnpna(interaction: QuoteBotInteraction):
   """
   url = "https://www.youtube.com/watch?v=e35P-W2Yoho"
   ydl_opt: dict[str, Any] = {
-    "format": "bestaudio[abr<=96]/bestaudio",
+    "format": "bestaudio[abr<=96]/bestaudio/best",
     "noplaylist": True
   }
 
